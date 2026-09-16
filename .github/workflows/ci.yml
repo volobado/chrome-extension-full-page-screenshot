@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    # There is nothing to build: the extension is loaded unpacked, so these
+    # checks are what keeps a broken manifest or a missing id out of main.
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Repository checks
+        run: node scripts/check.mjs
+
+      - name: The extension actually loads in Chrome
+        # A manifest can be valid JSON and still be rejected. Chrome reports a
+        # bad extension on stderr and exits non-zero, which is the only
+        # end-to-end signal available without a browser session.
+        run: |
+          google-chrome --version
+          google-chrome \
+            --headless=new \
+            --no-sandbox \
+            --disable-gpu \
+            --disable-extensions-except="$PWD" \
+            --load-extension="$PWD" \
+            --virtual-time-budget=5000 \
+            --dump-dom about:blank > /dev/null

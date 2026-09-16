@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screenshotilka — Редактор скриншотов</title>
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+  <div class="editor-app">
+    <!-- Top Application Bar -->
+    <header class="editor-header">
+      <div class="header-left">
+        <div class="header-brand">
+          <img src="../icons/icon32.png" alt="Logo" class="brand-icon">
+          <span class="brand-title">Screenshotilka</span>
+        </div>
+        <div class="filename-container">
+          <input type="text" id="input-filename" value="Screenshotilka_capture" title="Имя файла">
+          <span class="file-ext" id="label-ext">.png</span>
+        </div>
+      </div>
+
+      <!-- Center info & Zoom -->
+      <div class="header-center">
+        <span class="image-dimensions" id="dimensions-badge">0 × 0 px</span>
+        <div class="zoom-controls">
+          <button class="zoom-btn" id="btn-zoom-out" title="Уменьшить (Ctrl -)">−</button>
+          <span class="zoom-level" id="zoom-level-text">100%</span>
+          <button class="zoom-btn" id="btn-zoom-in" title="Увеличить (Ctrl +)">+</button>
+          <button class="zoom-btn fit-btn" id="btn-zoom-fit" title="Вписать по ширине">↔ Вписать</button>
+        </div>
+      </div>
+
+      <!-- Right Export Actions -->
+      <div class="header-right">
+        <button class="export-btn" id="btn-save-png" title="Скачать в формате PNG (Ctrl+S)">
+          <span class="btn-icon">💾</span> PNG
+        </button>
+        <button class="export-btn" id="btn-save-jpg" title="Скачать в формате JPG">
+          <span class="btn-icon">💾</span> JPG
+        </button>
+        <div class="pdf-dropdown-wrap">
+          <button class="export-btn btn-pdf" id="btn-save-pdf" title="Экспорт в PDF">
+            <span class="btn-icon">📄</span> PDF ▾
+          </button>
+          <div class="pdf-dropdown-menu" id="pdf-menu">
+            <button class="dropdown-item" id="btn-pdf-single">📄 Цельный PDF (оригинал)</button>
+            <button class="dropdown-item" id="btn-pdf-a4">📑 Постраничный PDF (формат А4)</button>
+          </div>
+        </div>
+        <button class="export-btn btn-copy" id="btn-copy-clipboard" title="Скопировать в буфер обмена (Ctrl+C)">
+          <span class="btn-icon">📋</span> Копировать
+        </button>
+        <button class="export-btn icon-only" id="btn-print" title="Печать">
+          <span class="btn-icon">🖨️</span>
+        </button>
+        <button class="export-btn icon-only" id="btn-open-options" title="Настройки">
+          <span class="btn-icon">⚙️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Toolbar and Workspace -->
+    <div class="editor-main">
+      <!-- Left Vertical Tool Palette -->
+      <aside class="tool-palette">
+        <button class="tool-btn active" data-tool="select" title="Курсор / Выбор и перемещение (V)">
+          <span class="tool-icon">👆</span>
+          <span class="tool-label">Выбор</span>
+        </button>
+        <button class="tool-btn" data-tool="crop" title="Кадрирование / Обрезка (C)">
+          <span class="tool-icon">✂️</span>
+          <span class="tool-label">Обрезка</span>
+        </button>
+        <div class="tool-divider"></div>
+        <button class="tool-btn" data-tool="arrow" title="Стрелка (A)">
+          <span class="tool-icon">↗️</span>
+          <span class="tool-label">Стрелка</span>
+        </button>
+        <button class="tool-btn" data-tool="rect" title="Прямоугольник (R)">
+          <span class="tool-icon">🔲</span>
+          <span class="tool-label">Прямоуг.</span>
+        </button>
+        <button class="tool-btn" data-tool="circle" title="Круг / Овал (O)">
+          <span class="tool-icon">⭕</span>
+          <span class="tool-label">Круг</span>
+        </button>
+        <button class="tool-btn" data-tool="line" title="Прямая линия (L)">
+          <span class="tool-icon">➖</span>
+          <span class="tool-label">Линия</span>
+        </button>
+        <button class="tool-btn" data-tool="pen" title="Карандаш (P)">
+          <span class="tool-icon">✏️</span>
+          <span class="tool-label">Перо</span>
+        </button>
+        <button class="tool-btn" data-tool="highlighter" title="Маркер-выделитель (H)">
+          <span class="tool-icon">🖍️</span>
+          <span class="tool-label">Маркер</span>
+        </button>
+        <button class="tool-btn" data-tool="text" title="Текст (T)">
+          <span class="tool-icon">🔤</span>
+          <span class="tool-label">Текст</span>
+        </button>
+        <button class="tool-btn" data-tool="blur" title="Размытие / Пиксели (B)">
+          <span class="tool-icon">💧</span>
+          <span class="tool-label">Размытие</span>
+        </button>
+        <button class="tool-btn" data-tool="step" title="Номера шагов: 1, 2, 3... (S)">
+          <span class="tool-icon">🔢</span>
+          <span class="tool-label">Шаги</span>
+        </button>
+      </aside>
+
+      <!-- Center Workspace with Sub-bar -->
+      <div class="workspace-area">
+        <!-- Horizontal Tool Options / Properties Bar -->
+        <div class="properties-bar">
+          <!-- Colors -->
+          <div class="prop-group">
+            <span class="prop-title">Цвет:</span>
+            <div class="color-palette">
+              <button class="color-swatch active" style="background:#ef4444" data-color="#ef4444" title="Красный"></button>
+              <button class="color-swatch" style="background:#3b82f6" data-color="#3b82f6" title="Синий"></button>
+              <button class="color-swatch" style="background:#10b981" data-color="#10b981" title="Зеленый"></button>
+              <button class="color-swatch" style="background:#f59e0b" data-color="#f59e0b" title="Желтый"></button>
+              <button class="color-swatch" style="background:#8b5cf6" data-color="#8b5cf6" title="Фиолетовый"></button>
+              <button class="color-swatch" style="background:#000000" data-color="#000000" title="Черный"></button>
+              <button class="color-swatch" style="background:#ffffff" data-color="#ffffff" title="Белый"></button>
+              <input type="color" id="custom-color-picker" value="#ef4444" title="Выбрать любой цвет">
+            </div>
+          </div>
+
+          <!-- Stroke Size -->
+          <div class="prop-group">
+            <span class="prop-title">Толщина:</span>
+            <select id="select-stroke-width">
+              <option value="2">2 px</option>
+              <option value="4" selected>4 px</option>
+              <option value="8">8 px</option>
+              <option value="14">14 px</option>
+            </select>
+          </div>
+
+          <!-- Font Size (for Text) -->
+          <div class="prop-group" id="prop-font-size" style="display: none;">
+            <span class="prop-title">Шрифт:</span>
+            <select id="select-font-size">
+              <option value="16">16 px</option>
+              <option value="20">20 px</option>
+              <option value="28" selected>28 px</option>
+              <option value="36">36 px</option>
+              <option value="48">48 px</option>
+            </select>
+          </div>
+
+          <!-- Fill Checkbox -->
+          <div class="prop-group" id="prop-fill-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="check-fill"> Заливка
+            </label>
+          </div>
+
+          <!-- History / Actions -->
+          <div class="prop-group history-group">
+            <button class="action-btn" id="btn-undo" title="Отменить (Ctrl+Z)">↩️</button>
+            <button class="action-btn" id="btn-redo" title="Повторить (Ctrl+Y)">↪️</button>
+            <button class="action-btn delete-btn" id="btn-delete" title="Удалить выбранный объект (Del)">🗑️</button>
+            <button class="action-btn" id="btn-clear-all" title="Очистить все аннотации">Очистить</button>
+          </div>
+
+          <!-- Crop controls (visible when crop tool active) -->
+          <div class="crop-actions-bar" id="crop-actions-bar" style="display:none;">
+            <button class="crop-confirm-btn" id="btn-crop-confirm">✓ Применить обрезку</button>
+            <button class="crop-cancel-btn" id="btn-crop-cancel">✕ Отмена</button>
+          </div>
+        </div>
+
+        <!-- Canvas Viewport -->
+        <div class="canvas-viewport" id="canvas-viewport">
+          <div class="canvas-container" id="canvas-container">
+            <canvas id="main-canvas"></canvas>
+            <canvas id="overlay-canvas"></canvas>
+            <div id="crop-box" style="display: none;">
+              <div class="crop-handle crop-nw"></div>
+              <div class="crop-handle crop-ne"></div>
+              <div class="crop-handle crop-se"></div>
+              <div class="crop-handle crop-sw"></div>
+              <div class="crop-dimensions" id="crop-dimensions-badge">0 × 0</div>
+            </div>
+          </div>
+
+          <!-- Screen capture needs a real click inside this page -->
+          <div class="start-overlay" id="start-overlay" style="display: none;">
+            <div class="start-card">
+              <div class="start-icon">🖥️</div>
+              <h2 class="start-title">Захват окна или экрана</h2>
+              <p class="start-text">
+                Браузер разрешает захват экрана только по нажатию кнопки.
+                Нажмите и выберите монитор, окно программы или вкладку.
+              </p>
+              <button class="start-btn" id="btn-start-screen">Выбрать источник и снять</button>
+              <p class="start-hint" id="start-hint"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thumbnails for the "all tabs" batch capture -->
+        <div class="gallery-strip" id="gallery-strip" style="display: none;">
+          <div class="gallery-label" id="gallery-label">Вкладки</div>
+          <div class="gallery-items" id="gallery-items"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-notice" id="toast-notice"></div>
+  </div>
+
+  <script src="../lib/pdf-generator.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

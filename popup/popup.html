@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screenshotilka</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="brand">
+        <img src="../icons/icon32.png" alt="Logo" class="brand-logo">
+        <div class="brand-text">
+          <span class="brand-name">Screenshotilka</span>
+          <span class="brand-badge">PRO</span>
+        </div>
+      </div>
+      <button class="icon-btn" id="btn-open-options" title="Настройки">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      </button>
+    </header>
+
+    <!-- Shown when the current tab is a page extensions may not touch -->
+    <div class="restricted-warning" id="restricted-warning" style="display: none;">
+      <span class="warn-icon">⚠️</span>
+      <div>
+        <strong>Эту страницу снять нельзя</strong>
+        <span>Браузер запрещает расширениям доступ к служебным страницам и магазину дополнений. Откройте обычный сайт. Захват экрана ниже работает всегда.</span>
+      </div>
+    </div>
+
+    <!-- Main Capture Groups -->
+    <main class="menu-list">
+      <!-- Item 1: Entire Page -->
+      <div class="menu-group" data-mode="entire">
+        <div class="menu-item-main" data-mode="entire" title="Захватить всю страницу целиком">
+          <div class="item-left">
+            <span class="item-icon page-icon">📄</span>
+            <div class="item-text">
+              <span class="item-title">Вся страница целиком</span>
+              <span class="item-subtitle">Автоскролл страницы сверху донизу</span>
+            </div>
+          </div>
+          <span class="item-badge">Alt+Shift+F</span>
+        </div>
+        <div class="sub-actions">
+          <button class="sub-btn" data-mode="entire" data-action="edit" title="Открыть в редакторе">✏️ Редактор</button>
+          <button class="sub-btn" data-mode="entire" data-action="save-png" title="Сохранить как PNG">💾 PNG</button>
+          <button class="sub-btn" data-mode="entire" data-action="save-jpg" title="Сохранить как JPG">💾 JPG</button>
+          <button class="sub-btn" data-mode="entire" data-action="save-pdf" title="Сохранить как PDF">📄 PDF</button>
+          <button class="sub-btn" data-mode="entire" data-action="copy" title="Скопировать в буфер">📋 Буфер</button>
+          <button class="sub-btn" data-mode="entire" data-action="print" title="Печать">🖨️ Печать</button>
+        </div>
+      </div>
+
+      <!-- Item 2: Visible Part -->
+      <div class="menu-group" data-mode="visible">
+        <div class="menu-item-main" data-mode="visible" title="Захватить только то, что видно на экране">
+          <div class="item-left">
+            <span class="item-icon eye-icon">👁️</span>
+            <div class="item-text">
+              <span class="item-title">Видимая область</span>
+              <span class="item-subtitle">Мгновенный снимок текущего экрана</span>
+            </div>
+          </div>
+          <span class="item-badge">Alt+Shift+V</span>
+        </div>
+        <div class="sub-actions">
+          <button class="sub-btn" data-mode="visible" data-action="edit" title="Открыть в редакторе">✏️ Редактор</button>
+          <button class="sub-btn" data-mode="visible" data-action="save-png" title="Сохранить как PNG">💾 PNG</button>
+          <button class="sub-btn" data-mode="visible" data-action="save-jpg" title="Сохранить как JPG">💾 JPG</button>
+          <button class="sub-btn" data-mode="visible" data-action="save-pdf" title="Сохранить как PDF">📄 PDF</button>
+          <button class="sub-btn" data-mode="visible" data-action="copy" title="Скопировать в буфер">📋 Буфер</button>
+          <button class="sub-btn" data-mode="visible" data-action="print" title="Печать">🖨️ Печать</button>
+        </div>
+      </div>
+
+      <!-- Item 3: Selection -->
+      <div class="menu-group" data-mode="selection">
+        <div class="menu-item-main" data-mode="selection" title="Выделить произвольную область мышью">
+          <div class="item-left">
+            <span class="item-icon crop-icon">✂️</span>
+            <div class="item-text">
+              <span class="item-title">Выделенная область</span>
+              <span class="item-subtitle">Выбор прямоугольника на странице</span>
+            </div>
+          </div>
+          <span class="item-badge">Alt+Shift+S</span>
+        </div>
+        <div class="sub-actions">
+          <button class="sub-btn" data-mode="selection" data-action="edit" title="Выделить и редактировать">✏️ Выбрать</button>
+          <button class="sub-btn" data-mode="selection" data-action="save-png" title="Выделить и сохранить PNG">💾 PNG</button>
+          <button class="sub-btn" data-mode="selection" data-action="save-jpg" title="Выделить и сохранить JPG">💾 JPG</button>
+          <button class="sub-btn" data-mode="selection" data-action="save-pdf" title="Выделить и сохранить PDF">📄 PDF</button>
+          <button class="sub-btn" data-mode="selection" data-action="copy" title="Выделить и скопировать">📋 Буфер</button>
+        </div>
+      </div>
+
+      <!-- Item 4: Window / Desktop Screen -->
+      <div class="menu-group" data-mode="screen">
+        <div class="menu-item-main" data-mode="screen" title="Захват окна приложения или экрана">
+          <div class="item-left">
+            <span class="item-icon screen-icon">🖥️</span>
+            <div class="item-text">
+              <span class="item-title">Окно браузера / Экран</span>
+              <span class="item-subtitle">Выбор окна, программы или монитора</span>
+            </div>
+          </div>
+          <span class="item-badge">Alt+Shift+W</span>
+        </div>
+      </div>
+
+      <!-- Item 5: All Tabs -->
+      <div class="menu-group" data-mode="all-tabs">
+        <div class="menu-item-main" id="btn-capture-all-tabs" title="Сделать снимки всех открытых вкладок">
+          <div class="item-left">
+            <span class="item-icon tabs-icon">📑</span>
+            <div class="item-text">
+              <span class="item-title">Захватить все вкладки</span>
+              <span class="item-subtitle">Пакетный снимок открытых вкладок</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Delayed Capture Accordion -->
+      <div class="delayed-section">
+        <div class="delayed-header" id="delayed-toggle">
+          <span class="delayed-title">⏱️ Захват с задержкой (Таймер)</span>
+          <span class="arrow-icon">▾</span>
+        </div>
+        <div class="delayed-body" id="delayed-body">
+          <div class="timer-chips">
+            <button class="timer-chip active" data-sec="3">3 секунды</button>
+            <button class="timer-chip" data-sec="5">5 секунд</button>
+            <button class="timer-chip" data-sec="10">10 секунд</button>
+          </div>
+          <div class="timer-actions">
+            <button class="timer-btn" data-mode="visible" title="Снимок видимой части с таймером">👁️ Видимая часть</button>
+            <button class="timer-btn" data-mode="entire" title="Снимок всей страницы с таймером">📄 Вся страница</button>
+            <button class="timer-btn" data-mode="selection" title="Снимок выделения с таймером">✂️ Выделение</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer Settings Bar -->
+    <footer class="popup-footer">
+      <div class="default-action-row">
+        <label for="select-default-action">По клику:</label>
+        <select id="select-default-action" title="Действие по умолчанию при быстром нажатии">
+          <option value="edit">✏️ Редактор</option>
+          <option value="save-png">💾 Скачать PNG</option>
+          <option value="save-jpg">💾 Скачать JPG</option>
+          <option value="save-pdf">📄 Сохранить PDF</option>
+          <option value="copy">📋 В буфер обмена</option>
+        </select>
+      </div>
+      <div class="footer-links">
+        <a href="#" id="link-shortcuts" title="Настроить горячие клавиши">⌨️ Клавиши</a>
+        <a href="#" id="link-options" title="Параметры">⚙️ Настройки</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Настройки — Screenshotilka</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options-container">
+    <!-- Header -->
+    <header class="options-header">
+      <div class="header-brand">
+        <img src="../icons/icon48.png" alt="Logo" class="header-logo">
+        <div>
+          <h1 class="header-title">Screenshotilka</h1>
+          <p class="header-subtitle">Настройки расширения для создания и обработки скриншотов</p>
+        </div>
+      </div>
+      <button class="save-btn" id="btn-save-top">Сохранить настройки</button>
+    </header>
+
+    <main class="options-content">
+      <!-- Section 1: Capture & Default Action -->
+      <section class="settings-card">
+        <h2 class="card-title">🎯 Основные действия</h2>
+        <div class="form-group">
+          <label for="setting-default-action" class="form-label">
+            <strong>Действие после захвата снимка:</strong>
+            <span class="label-desc">Что делать сразу после создания скриншота</span>
+          </label>
+          <select id="setting-default-action" class="form-select">
+            <option value="edit">Открыть во встроенном редакторе (Рекомендуется)</option>
+            <option value="save-png">Автоматически сохранять как PNG</option>
+            <option value="save-jpg">Автоматически сохранять как JPG</option>
+            <option value="save-pdf">Автоматически сохранять как PDF</option>
+            <option value="copy">Автоматически копировать в буфер обмена</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="setting-default-format" class="form-label">
+            <strong>Формат изображений по умолчанию:</strong>
+            <span class="label-desc">Основной графический формат для экспорта</span>
+          </label>
+          <select id="setting-default-format" class="form-select">
+            <option value="png">PNG (Без потери качества, прозрачность)</option>
+            <option value="jpg">JPG (Меньший вес файла)</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Section: Save Directory & Dialog -->
+      <section class="settings-card">
+        <h2 class="card-title">💾 Папка сохранения</h2>
+        <div class="form-group">
+          <label for="setting-save-subfolder" class="form-label">
+            <strong>Подпапка для сохранения:</strong>
+            <span class="label-desc">Имя папки внутри вашей стандартной папки «Загрузки» (например, <code>Screenshotilka</code> или <code>Скриншоты</code>). Папка создается автоматически.</span>
+          </label>
+          <input type="text" id="setting-save-subfolder" class="form-input" value="Screenshotilka" placeholder="Screenshotilka">
+        </div>
+
+        <div class="form-group">
+          <label class="form-checkbox-label">
+            <input type="checkbox" id="setting-save-as-dialog">
+            <div>
+              <strong>Всегда показывать диалог «Сохранить как...»</strong>
+              <span class="label-desc">Перед сохранением открывает окно проводника Windows, где вы можете выбрать любую папку на диске (C:, D:, сетевой диск, рабочий стол). Браузер запоминает последнюю выбранную папку.</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="folder-hint-box">
+          <span class="hint-icon">💡</span>
+          <div>
+            <strong>Как изменить основную папку для всех скриншотов на компьютере:</strong><br>
+            В браузере откройте <button type="button" class="link-btn" id="btn-open-browser-downloads">Настройки загрузок браузера</button> (<code>chrome://settings/downloads</code>) и нажмите <em>«Изменить»</em> у пункта <em>«Папка»</em> (например, выберите <code>D:\Скриншоты</code>). Все снимки будут автоматически сохраняться туда.
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Filename & File Quality -->
+      <section class="settings-card">
+        <h2 class="card-title">📁 Именование файлов и качество</h2>
+        <div class="form-group">
+          <label for="setting-filename-template" class="form-label">
+            <strong>Шаблон имени файла:</strong>
+            <span class="label-desc">Имя файла по умолчанию при скачивании скриншота</span>
+          </label>
+          <input type="text" id="setting-filename-template" class="form-input" value="Screenshotilka_{domain}_{date}_{time}">
+          <div class="tags-helper">
+            <span>Доступные переменные:</span>
+            <button type="button" class="tag-chip" data-tag="{domain}">{domain}</button>
+            <button type="button" class="tag-chip" data-tag="{title}">{title}</button>
+            <button type="button" class="tag-chip" data-tag="{date}">{date}</button>
+            <button type="button" class="tag-chip" data-tag="{time}">{time}</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="setting-jpeg-quality" class="form-label">
+            <strong>Качество сжатия JPEG:</strong>
+            <span class="label-desc" id="jpeg-quality-display">92%</span>
+          </label>
+          <input type="range" id="setting-jpeg-quality" min="0.50" max="1.00" step="0.02" value="0.92" class="form-range">
+        </div>
+
+        <div class="form-group">
+          <label for="setting-pdf-mode" class="form-label">
+            <strong>Режим генерации PDF:</strong>
+            <span class="label-desc">Формат создания документа</span>
+          </label>
+          <select id="setting-pdf-mode" class="form-select">
+            <option value="single">Цельный PDF (размер страницы равен снимку)</option>
+            <option value="a4">Постраничный А4 (для печати на бумаге)</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Section 3: Full Page Scrolling Parameters -->
+      <section class="settings-card">
+        <h2 class="card-title">📜 Настройки автоскролла всей страницы</h2>
+        <div class="form-group">
+          <label for="setting-scroll-delay" class="form-label">
+            <strong>Задержка между шагами прокрутки:</strong>
+            <span class="label-desc" id="scroll-delay-display">600 мс</span>
+          </label>
+          <input type="range" id="setting-scroll-delay" min="600" max="1500" step="50" value="600" class="form-range">
+          <span class="label-desc">
+            Браузер разрешает не больше двух снимков вкладки в секунду, поэтому меньше 600 мс
+            выставить нельзя: кадры начнут теряться. Увеличивайте, если сайт не успевает дорисоваться.
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-checkbox-label">
+            <input type="checkbox" id="setting-hide-fixed" checked>
+            <div>
+              <strong>Скрывать плавающие шапки и фиксированные меню</strong>
+              <span class="label-desc">Предотвращает дублирование липких меню сайта на каждом шаге прокрутки. Прилипающие (sticky) блоки не скрываются, а остаются на своём месте в тексте</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label class="form-checkbox-label">
+            <input type="checkbox" id="setting-wait-lazy" checked>
+            <div>
+              <strong>Прогревать ленивые картинки перед захватом</strong>
+              <span class="label-desc">Быстро прокручивает страницу целиком, чтобы подгрузились изображения, и только потом снимает. Без этого длинные страницы выходят с пустыми местами</span>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- Section 3b: Maintenance -->
+      <section class="settings-card">
+        <h2 class="card-title">🧹 Обслуживание</h2>
+        <div class="form-group">
+          <span class="label-desc" id="storage-usage">Считаю занятое место...</span>
+          <div style="margin-top: 10px;">
+            <button type="button" class="link-btn" id="btn-clear-sessions">Очистить незакрытые снимки</button>
+          </div>
+          <span class="label-desc">
+            Снимок хранится до момента, пока его не откроет редактор. Если вкладку редактора закрыть
+            не дождавшись загрузки, данные могут остаться здесь.
+          </span>
+        </div>
+      </section>
+
+      <!-- Section 4: Hotkeys -->
+      <section class="settings-card">
+        <h2 class="card-title">⌨️ Горячие клавиши (Hotkeys)</h2>
+        <p class="section-desc">Быстрый захват прямо с клавиатуры из любой вкладки браузера:</p>
+
+        <div class="shortcuts-table">
+          <div class="shortcut-row">
+            <span>Захватить всю страницу целиком:</span>
+            <kbd>Alt + Shift + F</kbd>
+          </div>
+          <div class="shortcut-row">
+            <span>Захватить видимую область экрана:</span>
+            <kbd>Alt + Shift + V</kbd>
+          </div>
+          <div class="shortcut-row">
+            <span>Захватить выделенную область:</span>
+            <kbd>Alt + Shift + S</kbd>
+          </div>
+          <div class="shortcut-row">
+            <span>Захватить окно или экран:</span>
+            <kbd>Alt + Shift + W</kbd>
+          </div>
+        </div>
+
+        <button type="button" class="secondary-btn" id="btn-configure-shortcuts">
+          Настроить комбинации клавиш в браузере
+        </button>
+      </section>
+    </main>
+
+    <!-- Footer Toast -->
+    <div class="options-toast" id="options-toast">Настройки успешно сохранены!</div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
